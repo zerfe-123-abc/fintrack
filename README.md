@@ -24,40 +24,18 @@ FinTrack is designed as a single-user, client-side financial workspace with zero
 
 ## Key Features
 
-- **Dashboard & Monthly Financial Overview (`/`)**
-  - Month selector defaulting to the current local month (`YYYY-MM`) with previous/next month navigation and a quick `Current Month` reset.
-  - Four monthly summary cards: **Total Income**, **Total Expenses**, **Available Balance** (income minus all actual expenses), and **Budget Remaining** (planned budgets minus budgeted spending), with previous-month percentage comparisons.
-  - Budget Allocation vs. Monthly Income indicator (warning when planned budgets exceed income).
-  - **Budget Progress** highlighting up to the top 5 priority categories (over-budget categories first, followed by categories closest to their limit) with a link to `/budgets`, plus separately tracked **Unbudgeted Expenses**.
-  - **Six-Month Financial Trend** bar chart ending on the selected month and **Recent Transactions** (latest 5 entries in the selected month).
-- **Income & Expense Management (`/transactions`)**
-  - Create, edit, and delete income and expense transactions with field validation and optional descriptions.
-  - Preserves historical category associations using stable category IDs (`categoryId`), including transactions linked to archived categories.
-- **Category Management (`/categories`)**
-  - Separate **Expense** and **Income** tabs with **Active** and **Archived** views.
-  - Create custom categories with color swatches, rename/recolor existing categories, archive active categories, restore archived categories (with optional remembered budget restoration for expense categories), and permanently delete categories that have no transaction or budget history.
-  - Prevents duplicate category names within the same transaction type across both active and archived categories.
-- **Monthly Category Budgets (`/budgets`)**
-  - Set, edit, and confirm-remove (`RemoveBudgetDialog`) monthly expense category limits independently per month.
-  - Carries forward active budgets when initializing future months without overwriting historical months.
-  - Separates budgeted spending from unbudgeted spending and highlights **Over-Budget** and **Near-Limit** categories.
-- **Financial Analytics & Charts (`/analysis`, with `/analytics` redirecting to `/analysis`)**
-  - Period selector supporting **Last 3 months**, **Last 6 months** (default), **Last 12 months**, **This year**, **All time**, and validated **Custom date range**.
-  - Overview cards, previous-period comparison cards, multi-series **Financial Trends** line chart (Income, Expense, Net Cash Flow), **Expense Distribution** pie chart, cash-flow highlights, category breakdowns, and a **Budget vs. Actual Spending** summary table.
-  - Averages divide across all calendar months in the selected range, including zero-transaction months.
+- **Dashboard & Monthly Financial Overview**
+- **Budget Progress**
+- **Six-Month Financial Trend** 
+- **Income & Expense Management**
+- **Category Management**
+- **Monthly Category Budgets**
+- **Financial Analytics & Charts**
 - **Search, Filtering & Sorting**
-  - Case-insensitive transaction search matching title, description, or resolved category name.
-  - Filter by category (including archived categories), filter by type (`Income` / `Expense`), sort by newest, oldest, highest, or lowest amount, and clear active controls with `Reset Filters`.
-- **Light & Dark Themes (`/settings`)**
-  - Interactive **Light** (Soft Mint / White / Deep Teal) and **Dark** (Deep Forest / Teal / Emerald) theme selection cards with instant switching and persistent preference storage.
-- **Currency & Date Preferences (`/settings`)**
-  - Configurable display currency (`ETB`, `USD`, `EUR`, `GBP`, `CAD`, `AUD`, `JPY`, `CNY`, `INR`, `KES`) and date format (`DD/MM/YYYY`, `MM/DD/YYYY`, `YYYY-MM-DD`, `DD MMM YYYY`, `MMM DD, YYYY`).
-- **JSON Backup Export & Import (`/settings`)**
-  - Export all five data sections (`transactions`, `categories`, `budgets`, `preferences`, `profile`) into a versioned JSON file (`app: "FinTrack"`, `backupVersion: 1`).
-  - Strictly validates backup structure, category links, budgets, preferences, and profile data before applying updates atomically; invalid files are rejected without modifying existing data.
-  - Includes a confirmation-protected **Clear All Data** action (`ClearAllDialog`) to reset the workspace.
+- **Light & Dark Themes**
+- **Currency & Date Preference**
+- **JSON Backup Export & Import**
 
----
 
 ## Technology Stack
 
