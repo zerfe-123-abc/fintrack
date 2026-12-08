@@ -1,32 +1,50 @@
 import { useContext } from "react";
 import { DataContext } from "../../context/DataContext";
+import Modal from "../common/Modal";
 
-const DeleteDialog = ({id,onClose})=>{
-    const {transactionArr,deleteTransaction} = useContext(DataContext)
-    return(
-        <div className="fixed z-100 inset-0 flex items-center justify-center bg-black/10 dark:bg-black/50">
-            <div className="bg-white dark:bg-gray-900 p-8 border border-gray-100 dark:border-gray-700 rounded-lg">
-                <h1 className="text-2xl font-bold text-red-600 mb-2">Delete Transaction</h1>
-                <p className="dark:text-gray-100">Are you sure to delete "{transactionArr.find(item=>item.id===id)?.title}"</p>
-                <p className="dark:text-gray-100">This action cann't be undone!</p>
-                <div className="flex justify-around mt-3">
-                    <button 
-                    onClick={()=>{
-                        deleteTransaction(id)
-                        onClose(null)
-                    }}
-                    className=" cursor-pointer 
-                    border
-                    border-red-600
-                     p-2 font-semibold text-white bg-red-600 hover:bg-red-700 rounded-lg">Delete</button>
+const DeleteDialog = ({ id, onClose }) => {
+    const { transactionArr, deleteTransaction } = useContext(DataContext);
+    const targetTitle = transactionArr.find((item) => item.id === id)?.title;
+    const handleClose = () => onClose(null);
+
+    return (
+        <Modal onClose={handleClose} ariaLabelledBy="delete-tx-dialog-title" maxWidthClass="max-w-sm">
+            <div className="space-y-4">
+                <h2
+                    id="delete-tx-dialog-title"
+                    className="text-xl font-bold text-red-600 dark:text-red-400"
+                >
+                    Delete Transaction
+                </h2>
+                <p className="text-sm text-ink">
+                    Are you sure you want to delete{" "}
+                    <span className="font-semibold">&ldquo;{targetTitle}&rdquo;</span>?
+                </p>
+                <p className="text-xs text-muted">
+                    This action cannot be undone.
+                </p>
+                <div className="flex justify-end gap-3 pt-1">
                     <button
-                    onClick={()=>{
-                        onClose(null)
-                    }}
-                     className=" cursor-pointer border border-gray-400 p-2 font-semibold text-white bg-gray-400 hover:bg-gray-500 rounded-lg">Cancel</button>
+                        type="button"
+                        onClick={handleClose}
+                        className="px-4 py-2 rounded-lg text-sm font-semibold bg-elevated text-ink border border-line hover:bg-mint/70 dark:hover:bg-[#22584E] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                    >
+                        Cancel
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => {
+                            deleteTransaction(id);
+                            handleClose();
+                        }}
+                        className="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-red-600 hover:bg-red-700 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                    >
+                        Delete
+                    </button>
                 </div>
             </div>
-        </div>
-    )
-}
+        </Modal>
+    );
+};
+
 export default DeleteDialog;

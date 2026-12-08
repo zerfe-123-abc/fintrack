@@ -2,6 +2,8 @@ import {
   LayoutDashboard,
   Wallet,
   ChartColumn,
+  PiggyBank,
+  Tags,
   Settings
 } from "lucide-react";
 
@@ -12,9 +14,19 @@ export const navigation = [
         icon: LayoutDashboard
     },
     {
-        label:"Transaction",
+        label:"Transactions",
         path:"/transactions",
         icon:Wallet
+    },
+    {
+        label:"Budgets",
+        path:"/budgets",
+        icon:PiggyBank
+    },
+    {
+        label:"Categories",
+        path:"/categories",
+        icon:Tags
     },
     {
         label:"Analytics",

@@ -5,39 +5,28 @@ const DashboardStatCard = ({
     description,
     iconbg,
     iconColor
-}
-) => {
+}) => {
     return (
-        <div className="
-         bg-white p-3 
-         dark:bg-gray-900
-         rounded-lg 
-         shadow border 
-         border-gray-100
-         dark:border-gray-800
-         hover:shadow-md
-         transition-all
-         duration-200
-         ">
+        <div className="bg-surface p-4 rounded-xl shadow-sm border border-line hover:shadow-md transition-all duration-200">
             <div className="flex gap-4 items-center">
-                <div className={`p-3 rounded-full ${iconbg} `}>
-                    <Icon size={22} className={`${iconColor}`} />
+                <div className={`p-3 rounded-full shrink-0 ${iconbg}`}>
+                    <Icon size={22} className={iconColor} />
                 </div>
 
-                <div>
-                    <p className="text-gray-600 dark:text-white font-semibold">
+                <div className="min-w-0 flex-1">
+                    <p className="text-sm text-muted font-semibold truncate">
                         {title}
                     </p>
-                    <h2 className="text-2xl font-bold mt-1 dark:text-white">
+                    <h2 className="text-2xl font-bold mt-1 text-ink break-words">
                         {value}
                     </h2>
-                    <p className="text-sm text-gray-400 dark:text-gray-300 mt-2">
+                    <p className="text-sm text-muted mt-1.5">
                         {description}
                     </p>
                 </div>
-
             </div>
         </div>
-    )
-}
+    );
+};
+
 export default DashboardStatCard;

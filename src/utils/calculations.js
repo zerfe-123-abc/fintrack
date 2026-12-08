@@ -1,6 +1,7 @@
-import { getTransactionsByCategory } from "./dataTransformations";
-import { getExpenseMonthly } from "./dataTransformations";
-import { getMonthlySaving } from "./dataTransformations";
+import { getTransactionsByCategory } from "./dataTransformations.js";
+import { getExpenseMonthly } from "./dataTransformations.js";
+import { getMonthlySaving } from "./dataTransformations.js";
+import { getMonthKeyFromDate } from "./date.js";
 
 export function calculateIncome(transactions) {
     return transactions
@@ -28,15 +29,16 @@ export function calculateMonthlyAverageIncomeExpense(transactions, type) {
     const filtered = transactions.filter(t => t.type === type);
 
     const grouped = filtered.reduce((acc, transaction) => {
-        const month = new Date(transaction.date).toLocaleString("default", {
-            month: "short"
-        });
-
-        if (!acc[month]) {
-            acc[month] = 0;
+        const monthKey = getMonthKeyFromDate(transaction.date);
+        if (!monthKey) {
+            return acc;
         }
 
-        acc[month] += Number(transaction.amount);
+        if (!acc[monthKey]) {
+            acc[monthKey] = 0;
+        }
+
+        acc[monthKey] += Number(transaction.amount);
 
         return acc;
     }, {});
@@ -63,8 +65,8 @@ export function calculateSavingsRate(transactions) {
 
 }
 
-export function getHighestCategory(transactons, type) {
-    const categoryData = getTransactionsByCategory(transactons, type);
+export function getHighestCategory(transactons, type, categories = []) {
+    const categoryData = getTransactionsByCategory(transactons, type, categories);
 
     if (categoryData.length === 0) {
         return null;

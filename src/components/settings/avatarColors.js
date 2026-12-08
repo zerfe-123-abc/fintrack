@@ -1,38 +1,38 @@
 export const avatarColors = [
     {
         name: "Blue",
-        bg: "bg-blue-100",
-        text: "text-blue-600",
-        border: "border-blue-500"
+        bg: "bg-teal-100 dark:bg-teal-900/50",
+        text: "text-teal-800 dark:text-teal-200",
+        border: "border-teal-600"
     },
     {
         name: "Green",
-        bg: "bg-green-100",
-        text: "text-green-600",
-        border: "border-green-500"
+        bg: "bg-mint",
+        text: "text-forest dark:text-emerald-brand",
+        border: "border-emerald-brand"
     },
     {
         name: "Purple",
-        bg: "bg-purple-100",
-        text: "text-purple-600",
-        border: "border-purple-500"
+        bg: "bg-emerald-100 dark:bg-emerald-900/50",
+        text: "text-emerald-800 dark:text-emerald-200",
+        border: "border-emerald-600"
     },
     {
         name: "Orange",
-        bg: "bg-orange-100",
-        text: "text-orange-600",
-        border: "border-orange-500"
+        bg: "bg-amber-100 dark:bg-amber-900/40",
+        text: "text-amber-700 dark:text-amber-300",
+        border: "border-amber-500"
     },
     {
         name: "Pink",
-        bg: "bg-pink-100",
-        text: "text-pink-600",
-        border: "border-pink-500"
+        bg: "bg-rose-100 dark:bg-rose-900/40",
+        text: "text-rose-700 dark:text-rose-300",
+        border: "border-rose-500"
     },
     {
         name: "Gray",
-        bg: "bg-gray-200",
-        text: "text-gray-700",
-        border: "border-gray-500"
+        bg: "bg-elevated",
+        text: "text-ink",
+        border: "border-line"
     }
-]
+];

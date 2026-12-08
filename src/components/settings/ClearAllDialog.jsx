@@ -1,26 +1,44 @@
+import Modal from "../common/Modal";
+
 const ClearAllDialog = ({ onClose, onConfirm }) => {
+    const handleClose = () => onClose(false);
+
     return (
-        <div className="fixed z-100 inset-0 flex items-center justify-center bg-black/10 dark:bg-black/50">
-            <div className="bg-white dark:bg-gray-900 p-4 border border-gray-100 dark:border-gray-700 rounded-lg">
-                <p className="text-red-600 text-2xl font-bold mb-3 text-center">Are you sure?</p>
-                <p className="font-semibold dark:text-gray-100">This action will remove your recorded  <br /> transactions
-                    and settings!</p>
-                <div className="flex items-center justify-around mt-3">
+        <Modal onClose={handleClose} ariaLabelledBy="clear-all-dialog-title" maxWidthClass="max-w-sm">
+            <div className="space-y-4">
+                <h2
+                    id="clear-all-dialog-title"
+                    className="text-xl font-bold text-red-600 dark:text-red-400"
+                >
+                    Clear All Application Data?
+                </h2>
+                <p className="text-sm text-ink">
+                    This will permanently clear all recorded transactions, monthly budgets,
+                    custom categories (resetting categories to defaults), preferences, and
+                    profile settings.
+                </p>
+                <p className="text-xs font-semibold text-red-600 dark:text-red-400">
+                    This action cannot be undone.
+                </p>
+                <div className="flex justify-end gap-3 pt-1">
                     <button
-                    onClick={onConfirm}
-                     className="bg-red-600 text-white font-semibold py-2 px-3 cursor-pointer hover:bg-red-700 rounded-lg">
-                        Clear
+                        type="button"
+                        onClick={handleClose}
+                        className="px-4 py-2 rounded-lg text-sm font-semibold bg-elevated text-ink border border-line hover:bg-mint/70 dark:hover:bg-[#22584E] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand"
+                    >
+                        Cancel
                     </button>
                     <button
-                 onClick={()=>{
-                    onClose(false)
-                 }}
-                 className="bg-gray-500 text-white font-semibold py-2 px-3 cursor-pointer hover:bg-gray-600 rounded-lg">
-                        Cancel
+                        type="button"
+                        onClick={onConfirm}
+                        className="px-4 py-2 rounded-lg text-sm font-semibold bg-red-600 text-white hover:bg-red-700 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                    >
+                        Clear All Data
                     </button>
                 </div>
             </div>
-        </div>
-    )
-}
+        </Modal>
+    );
+};
+
 export default ClearAllDialog;

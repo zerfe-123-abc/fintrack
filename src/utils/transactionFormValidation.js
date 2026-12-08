@@ -1,59 +1,65 @@
+export function validateTransactionField(fieldName, value) {
+    const strValue = String(value ?? "").trim();
 
-export function validateTransactionField(fieldName, value){
-    switch(fieldName){
+    switch (fieldName) {
         case "title":
-            if(value.trim() === ""){
+            if (strValue === "") {
                 return "Title is required";
-            }else if(value.trim().length < 2){
-                return "Title must be at least 2 characters"
             }
-                return null;
-            
-        case "amount":
-            if(value.trim() === ""){
-                return "Amount is required";
-            }else if(isNaN(value)){
-                return "Amount must be a number";
-            
-            }else if(Number(value) <= 0){
-                return "Amount must be greaterthan zero"
+            if (strValue.length < 2) {
+                return "Title must be at least 2 characters";
             }
-                return null;
-            
-        case "category":
-            if(value===""){
-                return "Category must be selected"
-            }
-                return null;
-            
-        case "type":
-            if(value===""){
-                return "Type must be selected"
-            }
-                return null
-            
-        case "date":
-            if(value===""){
-                return "Date is required"
-            }
-                return null
-            
-           
-        default:
-            return null
-        }  
-         
-}
-export function validateTransaction(transactionData){
-   const errors = {};
+            return null;
 
-   Object.entries(transactionData).forEach(([fieldName,value])=>{
-    const fieldError = validateTransactionField(fieldName,value);
-    
-    if(fieldError){
-     errors[fieldName] = fieldError;
+        case "amount":
+            if (strValue === "") {
+                return "Amount is required";
+            }
+            if (isNaN(Number(strValue))) {
+                return "Amount must be a number";
+            }
+            if (Number(strValue) <= 0) {
+                return "Amount must be greater than zero";
+            }
+            return null;
+
+        case "categoryId":
+        case "category":
+            if (strValue === "") {
+                return "Category must be selected";
+            }
+            return null;
+
+        case "type":
+            if (strValue === "") {
+                return "Type must be selected";
+            }
+            return null;
+
+        case "date":
+            if (strValue === "") {
+                return "Date is required";
+            }
+            return null;
+
+        default:
+            return null;
     }
-    
-})
-return errors;
+}
+
+export function validateTransaction(transactionData) {
+    const errors = {};
+    const requiredFields = ["title", "amount", "type", "categoryId", "date"];
+
+    for (const fieldName of requiredFields) {
+        const fieldError = validateTransactionField(
+            fieldName,
+            transactionData?.[fieldName]
+        );
+        if (fieldError) {
+            errors[fieldName] = fieldError;
+        }
+    }
+
+    return errors;
 }
